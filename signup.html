@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <style>
+        :root {
+            --color-bg: #f3f4f6;
+            --color-text-muted: #4B5563;
+            --color-primary-500: #1E40AF;
+            --color-primary-600: #2563EB;
+            --color-primary-700: #1E3A8A;
+            --color-brand-fb: #3B82F6;
+            --color-brand-google: #EA4335;
+            --color-border: #d1d5db;
+            --shadow-sm: 0 4px 10px rgba(0, 0, 0, 0.1);
+            --radius-md: 10px;
+            --radius-sm: 8px;
+            --space-1: 0.5rem;
+            --space-2: 1rem;
+            --space-3: 1.5rem;
+            --space-4: 2rem;
+            --space-6: 3rem;
+            --font-base: 16px;
+        }
+
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            height: 100vh;
+            background-color: var(--color-bg);
+        }
+
+        /* Left Side (Background Image) */
+        .left-side {
+            flex: 1;
+            background-image: url('src/assets/AAL.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: var(--space-4);
+        }
+
+        .left-side .content {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: var(--space-4);
+            border-radius: var(--radius-md);
+            text-align: center;
+        }
+
+        .left-side h1 {
+            font-size: 2.5rem;
+            color: var(--color-primary-700);
+            margin-bottom: var(--space-2);
+        }
+
+        .left-side p {
+            font-size: 1rem;
+            color: var(--color-text-muted);
+        }
+
+        /* Right Side (Sign Up Form) */
+        .right-side {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: var(--space-6);
+        }
+
+        .right-side form {
+            background-color: white;
+            padding: var(--space-4);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .right-side h2 {
+            font-size: 2rem;
+            color: var(--color-primary-500);
+            text-align: center;
+            margin-bottom: var(--space-3);
+        }
+
+        /* Inputs and Controls */
+        .form-control {
+            width: 100%;
+            padding: var(--space-2);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--color-border);
+            font-size: 1rem;
+            margin-bottom: var(--space-2);
+        }
+
+        .form-control:focus {
+            border-color: var(--color-brand-fb);
+            outline: none;
+        }
+
+        .select-control {
+            appearance: none;
+        }
+
+        /* Submit Button */
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: var(--space-2);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--color-border);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary-500);
+            color: white;
+            border: none;
+            margin-top: var(--space-1);
+            margin-bottom: var(--space-2);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-primary-600);
+        }
+
+        /* Social Buttons */
+        .social-buttons {
+            display: flex;
+            gap: var(--space-2);
+            margin-bottom: var(--space-3);
+        }
+
+        .social-buttons .btn {
+            flex: 1;
+            font-size: 1.1rem;
+            padding: 0.75rem;
+            border-radius: var(--radius-sm);
+        }
+
+        .social-buttons .facebook {
+            background-color: var(--color-brand-fb);
+            color: white;
+            border: none;
+        }
+
+        .social-buttons .google {
+            background-color: var(--color-brand-google);
+            color: white;
+            border: none;
+        }
+
+        .right-side p {
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+            text-align: center;
+        }
+
+        .right-side p a {
+            color: var(--color-primary-500);
+            text-decoration: underline;
+        }
+
+        .right-side p a:hover {
+            color: var(--color-primary-600);
+        }
+
+        /* Utility */
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .form-message {
+            min-height: 1.25rem;
+            text-align: center;
+            margin-bottom: var(--space-2);
+            color: var(--color-text-muted);
+        }
+    </style>
+</head>
+<body>
+<!-- Left Side (Background) -->
+<div class="left-side">
+    <div class="content">
+        <h1>Welcome to Lanka Auto Auctions!</h1>
+        <p>Join Lanka Auto Auctions and access Sri Lanka’s premier online vehicle marketplace.</p>
+    </div>
+</div>
+
+<!-- Right Side (Sign Up Form) -->
+<div class="right-side">
+    <form id="signup-form" aria-describedby="form-message">
+        <h2>Sign Up</h2>
+
+        <label for="username" class="visually-hidden">Username</label>
+        <input
+                type="text"
+                id="username"
+                name="username"
+                class="form-control"
+                placeholder="Username"
+                autocomplete="username"
+                required
+        />
+
+        <label for="email" class="visually-hidden">Email</label>
+        <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-control"
+                placeholder="Email"
+                autocomplete="email"
+                required
+        />
+
+        <label for="password" class="visually-hidden">Password</label>
+        <input
+                type="password"
+                id="password"
+                name="password"
+                class="form-control"
+                placeholder="Password"
+                autocomplete="new-password"
+                required
+        />
+
+        <label for="role" class="visually-hidden">Role</label>
+        <select
+                id="role"
+                name="role"
+                class="form-control select-control"
+                required
+        >
+            <option value="" disabled selected>Select your role</option>
+            <option value="admin">Admin</option>
+            <option value="user">User</option>
+        </select>
+
+        <button type="submit" class="btn btn-primary">Sign Up</button>
+
+        <div class="social-buttons" aria-label="Sign up with social account">
+            <button type="button" class="btn facebook" aria-label="Continue with Facebook">f</button>
+            <button type="button" class="btn google" aria-label="Continue with Google">G</button>
+        </div>
+
+        <div id="form-message" class="form-message" role="status" aria-live="polite"></div>
+
+        <p>Already have an account? <a href="login.html">Log In</a></p>
+    </form>
+</div>
+
+<script>
+    // Extracted helpers for readability and testability
+    const formEl = document.getElementById('signup-form');
+    const messageEl = document.getElementById('form-message');
+
+    function setMessage(text) {
+        if (messageEl) messageEl.textContent = text;
+    }
+
+    function getFormData(form) {
+        const username = document.getElementById('username').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value; // do not log
+        const role = document.getElementById('role').value;
+        return {username, email, password, role};
+    }
+
+    function validateForm({username, email, password, role}) {
+        if (!username) return 'Please enter a username.';
+        if (!email) return 'Please enter an email.';
+        if (!password) return 'Please enter a password.';
+        if (!role) return 'Please select a role.';
+        return '';
+    }
+
+    function navigateByRole(role) {
+        if (role === 'admin') {
+            window.location.href = 'admindashboard.html';
+            return;
+        }
+        alert('Sign up successful!');
+    }
+
+    function handleSubmit(event) {
+        event.preventDefault();
+        setMessage('');
+        const formData = getFormData(formEl);
+        const validationError = validateForm(formData);
+        if (validationError) {
+            setMessage(validationError);
+            return;
+        }
+
+        // Avoid logging sensitive info (password)
+        console.log('Form submitted with:', {
+            username: formData.username,
+            email: formData.email,
+            role: formData.role
+        });
+
+        localStorage.setItem('user', JSON.stringify({
+            username: formData.username,
+            email: formData.email,
+            role: formData.role
+        }));
+
+        navigateByRole(formData.role);
+    }
+
+    formEl.addEventListener('submit', handleSubmit);
+</script>
+</body>
+</html>

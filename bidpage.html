@@ -1,0 +1,395 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bid Page</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom right, #E2E8F0, #CBD5E1);
+            color: #333;
+        }
+
+        .container {
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .vehicle-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .vehicle-info img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 1rem;
+            object-fit: cover;
+        }
+
+        .vehicle-details {
+            flex: 1;
+            font-size: 1.1rem;
+        }
+
+        .vehicle-details h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #2D3748;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .details-grid div {
+            background-color: #F7FAFC;
+            padding: 1.2rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .details-grid p {
+            margin: 0.5rem 0;
+        }
+
+        .bid-section {
+            margin-top: 2rem;
+        }
+
+        .bid-section input {
+            width: 100%;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            border-radius: 0.5rem;
+            border: 1px solid #E2E8F0;
+            font-size: 1rem;
+        }
+
+        .bid-section button {
+            width: 100%;
+            padding: 1rem;
+            background-color: #3182CE;
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .bid-section button:hover {
+            background-color: #2B6CB0;
+        }
+
+        .back-button {
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .back-button a {
+            color: #3182CE;
+            font-size: 1rem;
+            text-decoration: underline;
+        }
+
+        .sold {
+            color: #48BB78;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        .current-bid {
+            font-size: 1.2rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="card">
+            <!-- Vehicle Info -->
+            <div class="vehicle-info">
+                <img src="vehicle-image.jpg" alt="Vehicle Image"> <!-- Placeholder for Vehicle Image -->
+                <div class="vehicle-details">
+                    <h2>Vehicle Name</h2>
+                    <div class="details-grid">
+                        <div>
+                            <p><strong>Type:</strong> Sedan</p>
+                            <p><strong>Color:</strong> Red</p>
+                            <p><strong>Engine:</strong> V6</p>
+                            <p><strong>Transmission:</strong> Automatic</p>
+                            <p><strong>Odometer:</strong> 120,000 miles</p>
+                            <p><strong>Primary Damage:</strong> Front bumper</p>
+                            <p><strong>Secondary Damage:</strong> Rear door</p>
+                            <p><strong>Body Style:</strong> Coupe</p>
+                        </div>
+                    </div>
+
+                    <p class="current-bid"><strong>Current Highest Bid:</strong> $15,000 by John Doe</p>
+                    <p class="sold">✅ SOLD</p>
+                </div>
+            </div>
+
+            <!-- Bidding Section -->
+
+            <div class="bid-section">
+                <h3 class="text-2xl font-bold mb-4">Place Your Bid</h3>
+                <input type="text" placeholder="Your Name" id="bidderName">
+                <input type="number" placeholder="Bid Amount" id="bidAmount">
+                <button onclick="submitBid()">Submit Bid</button>
+            </div>
+
+            <!-- Damage Prediction Button -->
+            <div style="margin-top: 1.5rem; text-align: center;">
+                <button style="background-color: #48BB78; color: white; padding: 1rem 2rem; border: none; border-radius: 0.5rem; font-size: 1.1rem; cursor: pointer; transition: background-color 0.3s;" onclick="window.location.href='ml.html'">Damage Prediction</button>
+            </div>
+
+            <!-- Back to Auctions -->
+            <div class="back-button">
+                <a href="auction.html">⬅ Back to Auctions</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Placeholder for the submitBid function
+        function submitBid() {
+            const bidderName = document.getElementById('bidderName').value;
+            const bidAmount = document.getElementById('bidAmount').value;
+
+            if (!bidderName || !bidAmount) {
+                alert("Please enter both your name and the bid amount.");
+                return;
+            }
+
+            alert(`Your bid of $${bidAmount} has been placed by ${bidderName}.`);
+        }
+    </script>
+
+</body>
+
+</html>
+<script>
+        // chatbot.js
+        (function () {
+            // Inject styles
+            const style = document.createElement('style');
+            style.textContent = `
+    .cbt-hidden { display: none !important; }
+    .cbt-toggle {
+      position: fixed; right: 20px; bottom: 20px;
+      width: 56px; height: 56px; border-radius: 50%;
+      border: none; background: #3182CE; color: #fff;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+      cursor: pointer; font-size: 24px; line-height: 56px;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 999998;
+    }
+    .cbt-toggle:hover { background: #2B6CB0; }
+    .cbt-window {
+      position: fixed; right: 20px; bottom: 86px; width: 320px; max-height: 60vh;
+      background: #fff; border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2); overflow: hidden; z-index: 999999;
+      display: flex; flex-direction: column;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+    .cbt-header {
+      background: #3182CE; color: #fff; padding: 12px 14px; display:flex;
+      align-items:center; justify-content: space-between;
+    }
+    .cbt-header-title { font-weight: 600; font-size: 14px; }
+    .cbt-close {
+      background: transparent; border: none; color: #fff; font-size: 18px; cursor: pointer;
+    }
+    .cbt-body {
+      padding: 10px; overflow-y: auto; flex: 1; background: #F7FAFC;
+    }
+    .cbt-input {
+      display: flex; gap: 8px; padding: 10px; border-top: 1px solid #E2E8F0; background:#fff;
+    }
+    .cbt-input input {
+      flex: 1; padding: 10px; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 14px;
+    }
+    .cbt-input button {
+      padding: 10px 14px; background: #3182CE; color: #fff; border: none; border-radius: 8px; cursor: pointer;
+    }
+    .cbt-input button:hover { background: #2B6CB0; }
+    .cbt-msg {
+      display: inline-block; padding: 8px 10px; border-radius: 10px; margin: 6px 0; max-width: 85%;
+      word-wrap: break-word; white-space: pre-wrap; font-size: 14px;
+    }
+    .cbt-bot { background: #E2E8F0; color:#1A202C; border-top-left-radius: 0; }
+    .cbt-user { background: #3182CE; color:#fff; margin-left: auto; border-top-right-radius: 0; }
+    .cbt-link { color: #2B6CB0; text-decoration: underline; }
+    @media (max-width: 400px) {
+      .cbt-window { right: 10px; left: 10px; width: auto; }
+    }
+  `;
+            document.head.appendChild(style);
+
+            // Create elements
+            const toggle = document.createElement('button');
+            toggle.className = 'cbt-toggle';
+            toggle.title = 'Chat';
+            toggle.setAttribute('aria-label', 'Open chat');
+            toggle.innerHTML = '💬';
+
+            const win = document.createElement('section');
+            win.className = 'cbt-window cbt-hidden';
+            win.setAttribute('role', 'dialog');
+            win.setAttribute('aria-modal', 'false');
+            win.setAttribute('aria-label', 'Chat window');
+
+            win.innerHTML = `
+    <div class="cbt-header">
+      <div class="cbt-header-title">Chat with us</div>
+      <button class="cbt-close" aria-label="Close chat">×</button>
+    </div>
+    <div class="cbt-body" id="cbt-body"></div>
+    <div class="cbt-input">
+      <input id="cbt-input" type="text" placeholder="Type your message..." aria-label="Type your message" />
+      <button id="cbt-send" aria-label="Send message">Send</button>
+    </div>
+  `;
+
+            document.body.appendChild(toggle);
+            document.body.appendChild(win);
+
+            const body = win.querySelector('#cbt-body');
+            const input = win.querySelector('#cbt-input');
+            const sendBtn = win.querySelector('#cbt-send');
+            const closeBtn = win.querySelector('.cbt-close');
+
+            const STORAGE_KEY = 'cbt-history';
+            const loadHistory = () => {
+                try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; }
+            };
+            const saveHistory = (msgs) => localStorage.setItem(STORAGE_KEY, JSON.stringify(msgs));
+            let history = loadHistory();
+
+            function addMessage(text, from = 'bot') {
+                const div = document.createElement('div');
+                div.className = `cbt-msg ${from === 'bot' ? 'cbt-bot' : 'cbt-user'}`;
+                div.innerHTML = text;
+                body.appendChild(div);
+                body.scrollTop = body.scrollHeight;
+                history.push({ t: Date.now(), from, text });
+                if (history.length > 200) history = history.slice(-200);
+                saveHistory(history);
+            }
+
+            function renderHistory() {
+                body.innerHTML = '';
+                if (history.length === 0) {
+                    addMessage("Hi! I'm your assistant. I can help with:\n• Login/Signup\n• Browsing vehicles and auctions\n• Bidding basics\n• Password help\n\nTry: “How do I bid?” or “Show vehicles”.");
+                    return;
+                }
+                history.forEach(m => addMessage(m.text, m.from));
+            }
+
+            function respond(q) {
+                const s = q.toLowerCase();
+
+                const link = (href, label) => `<a class="cbt-link" href="${href}">${label}</a>`;
+                // Simple intent detection
+                if (/(log ?in|sign ?in)/.test(s)) {
+                    addMessage(`You can log in here: ${link('login.html', 'Login')}`);
+                    return;
+                }
+                if (/(sign ?up|register|create account)/.test(s)) {
+                    addMessage(`Create an account here: ${link('signup.html', 'Sign Up')}`);
+                    return;
+                }
+                if (/(vehicle|inventory|browse|cars|list)/.test(s)) {
+                    addMessage(`Browse available vehicles here: ${link('vehicles.html', 'Vehicles')} or check ongoing auctions: ${link('auction.html', 'Auctions')}`);
+                    return;
+                }
+                if (/(bid|bidding|how.*bid|place.*bid)/.test(s)) {
+                    addMessage(`To place a bid:\n1) Open a vehicle's auction page\n2) Enter your name and bid amount\n3) Submit your bid\n\nTry a sample here: ${link('auction.html', 'Auctions')} or a sample bid page: ${link('bidpage.html', 'Bid Page')}`);
+                    return;
+                }
+                if (/(password|forgot|reset)/.test(s)) {
+                    addMessage(`Need password help? Visit: ${link('forgotpassword.html', 'Forgot Password')}`);
+                    return;
+                }
+                if (/(profile|account settings)/.test(s)) {
+                    addMessage(`Manage your profile here: ${link('userprofile.html', 'User Profile')}`);
+                    return;
+                }
+                if (/(damage|ml|predict)/.test(s)) {
+                    addMessage(`Try the damage prediction tool here: ${link('ml.html', 'Damage Prediction')}`);
+                    return;
+                }
+                if (/(help|support|contact)/.test(s)) {
+                    addMessage(`I’m here to help. Ask about login, signup, vehicles, auctions, bids, password help, or damage prediction.`);
+                    return;
+                }
+
+                // Default fallback
+                addMessage("I didn't fully get that. You can ask about:\n• Login/Signup\n• Vehicles and Auctions\n• How to bid\n• Password help\n• Damage prediction");
+            }
+
+            function send() {
+                const val = (input.value || '').trim();
+                if (!val) return;
+                addMessage(val, 'user');
+                input.value = '';
+                setTimeout(() => respond(val), 200);
+            }
+
+            toggle.addEventListener('click', () => {
+                const hidden = win.classList.toggle('cbt-hidden');
+                toggle.setAttribute('aria-expanded', String(!hidden));
+                if (!hidden) {
+                    renderHistory();
+                    setTimeout(() => input.focus(), 50);
+                }
+            });
+            closeBtn.addEventListener('click', () => {
+                win.classList.add('cbt-hidden');
+                toggle.setAttribute('aria-expanded', 'false');
+            });
+            sendBtn.addEventListener('click', send);
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    send();
+                }
+            });
+
+            // Restore on load if previously open (optional)
+            // Keep closed by default for minimal intrusion
+        })();
+    </script>

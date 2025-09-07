@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <style>
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            background-image: url('/src/assets/AAL2.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+            width: 100%;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+            margin-bottom: 20px;
+        }
+
+        .welcome {
+            font-size: 1.25rem;
+            margin-bottom: 30px;
+        }
+
+        .form-container, .vehicle-list {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+        }
+
+        .form-container h2, .vehicle-list h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #fff;
+            background: rgba(255, 255, 255, 0.6);
+            color: black;
+        }
+
+        .input-field[type="file"] {
+            padding: 5px;
+        }
+
+        .button {
+            width: 100%;
+            padding: 12px;
+            background: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .button:hover {
+            background: #0056b3;
+        }
+
+        .vehicle-item {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .vehicle-item img {
+            width: 80px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .vehicle-info {
+            flex-grow: 1;
+            margin-left: 20px;
+            text-align: left;
+        }
+
+        .vehicle-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .vehicle-type, .vehicle-model, .vehicle-year, .vehicle-price, .vehicle-description {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .delete-button {
+            padding: 8px 15px;
+            background: #FF4C4C;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .delete-button:hover {
+            background: #e03939;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<div class="container">
+    <h1>Admin Dashboard</h1>
+
+    <!-- User Info -->
+    <div class="welcome">
+        Welcome, <span class="username">Username</span>!
+    </div>
+
+    <!-- Add Vehicle Form -->
+    <div class="form-container">
+        <h2>Add a Vehicle</h2>
+        <input type="text" class="input-field" placeholder="Vehicle Name" id="vehicleName">
+        <input type="text" class="input-field" placeholder="Vehicle Type" id="vehicleType">
+        <input type="text" class="input-field" placeholder="Vehicle Model" id="vehicleModel">
+        <input type="number" class="input-field" placeholder="Vehicle Year" id="vehicleYear">
+        <input type="number" class="input-field" placeholder="Price" id="vehiclePrice">
+        <textarea class="input-field" placeholder="Description" id="vehicleDescription"></textarea>
+        <input type="file" class="input-field" accept="image/*" id="vehicleImageInput">
+        <img id="imagePreview" src="" alt="Preview" style="display: none; width: 100px; height: 60px; object-fit: cover; margin-bottom: 15px;">
+
+        <button class="button" onclick="addVehicle()">Add Vehicle</button>
+    </div>
+
+    <!-- Vehicle List -->
+    <div class="vehicle-list">
+        <h2>Vehicle List</h2>
+        <ul id="vehicleList">
+            <!-- Vehicle Items will appear here -->
+        </ul>
+    </div>
+</div>
+
+<script>
+    const vehicles = JSON.parse(localStorage.getItem('vehicles')) || [];
+    const vehicleList = document.getElementById('vehicleList');
+    const vehicleNameInput = document.getElementById('vehicleName');
+    const vehicleTypeInput = document.getElementById('vehicleType');
+    const vehicleModelInput = document.getElementById('vehicleModel');
+    const vehicleYearInput = document.getElementById('vehicleYear');
+    const vehiclePriceInput = document.getElementById('vehiclePrice');
+    const vehicleDescriptionInput = document.getElementById('vehicleDescription');
+    const vehicleImageInput = document.getElementById('vehicleImageInput');
+    const imagePreview = document.getElementById('imagePreview');
+
+    // Display Vehicles
+    function displayVehicles() {
+        vehicleList.innerHTML = '';
+        vehicles.forEach(vehicle => {
+            const vehicleItem = document.createElement('li');
+            vehicleItem.classList.add('vehicle-item');
+            vehicleItem.innerHTML = `
+          <div class="vehicle-info">
+            <img src="${vehicle.image}" alt="${vehicle.name}">
+            <div class="vehicle-name">${vehicle.name}</div>
+            <div class="vehicle-type">Type: ${vehicle.type}</div>
+            <div class="vehicle-model">Model: ${vehicle.model}</div>
+            <div class="vehicle-year">Year: ${vehicle.year}</div>
+            <div class="vehicle-price">Price: $${vehicle.price}</div>
+            <div class="vehicle-description">Description: ${vehicle.description}</div>
+          </div>
+          <button class="delete-button" onclick="deleteVehicle(${vehicle.id})">Delete</button>
+        `;
+            vehicleList.appendChild(vehicleItem);
+        });
+    }
+
+    // Add Vehicle
+    function addVehicle() {
+        const vehicleName = vehicleNameInput.value;
+        const vehicleType = vehicleTypeInput.value;
+        const vehicleModel = vehicleModelInput.value;
+        const vehicleYear = vehicleYearInput.value;
+        const vehiclePrice = vehiclePriceInput.value;
+        const vehicleDescription = vehicleDescriptionInput.value;
+        const vehicleImage = imagePreview.src;
+
+        if (vehicleName && vehicleType && vehicleModel && vehicleYear && vehiclePrice && vehicleDescription && vehicleImage) {
+            const newVehicle = {
+                id: Date.now(),
+                name: vehicleName,
+                type: vehicleType,
+                model: vehicleModel,
+                year: vehicleYear,
+                price: vehiclePrice,
+                description: vehicleDescription,
+                image: vehicleImage,
+            };
+            vehicles.push(newVehicle);
+            localStorage.setItem('vehicles', JSON.stringify(vehicles));
+            vehicleNameInput.value = '';
+            vehicleTypeInput.value = '';
+            vehicleModelInput.value = '';
+            vehicleYearInput.value = '';
+            vehiclePriceInput.value = '';
+            vehicleDescriptionInput.value = '';
+            imagePreview.style.display = 'none';
+            displayVehicles();
+        } else {
+            alert('Please fill in all fields and select an image.');
+        }
+    }
+
+    // Delete Vehicle
+    function deleteVehicle(id) {
+        const updatedVehicles = vehicles.filter(vehicle => vehicle.id !== id);
+        localStorage.setItem('vehicles', JSON.stringify(updatedVehicles));
+        displayVehicles(6);
+    }
+
+    // Handle Image Input Change
+    vehicleImageInput.addEventListener('change', function (e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onloadend = function () {
+                imagePreview.src = reader.result;
+                imagePreview.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    // Initial Call to Display Vehicles
+    displayVehicles();
+</script>
+</body>
+</html>

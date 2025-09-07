@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    <style>
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3f4f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            padding: 0 20px;
+        }
+
+        .profile-container {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .profile-container h2 {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #1e40af;
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-container p {
+            font-size: 1.2rem;
+            color: #4b5563;
+            margin-bottom: 1rem;
+            text-align: left;
+        }
+
+        .profile-container .profile-details {
+            margin-top: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .profile-container .profile-details p {
+            margin-bottom: 0.8rem;
+        }
+
+        .profile-container button {
+            padding: 1rem;
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            width: 100%;
+            margin-top: 2rem;
+        }
+
+        .profile-container button:hover {
+            background-color: #dc2626;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .profile-container {
+                padding: 1.5rem;
+            }
+
+            .profile-container h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Profile Container -->
+    <div class="profile-container">
+        <h2>User Profile</h2>
+
+        <div class="profile-details">
+            <p><strong>Username:</strong> <span id="username">JohnDoe</span></p>
+            <p><strong>Email:</strong> <span id="email">johndoe@example.com</span></p>
+            <p><strong>Role:</strong> <span id="role">User</span></p>
+        </div>
+
+        <button id="logout-button">Logout</button>
+    </div>
+
+    <script>
+        // Fetch user details from localStorage
+        const storedUser = JSON.parse(localStorage.getItem("user"));
+
+        if (!storedUser) {
+            window.location.href = "/login"; // Redirect to login if no user is found
+        }
+
+        // Populate the profile with user data
+        document.getElementById("username").textContent = storedUser.username;
+        document.getElementById("email").textContent = storedUser.email;
+        document.getElementById("role").textContent = storedUser.role;
+
+        // Handle logout
+        document.getElementById("logout-button").addEventListener("click", () => {
+            localStorage.removeItem("user"); // Remove user data from localStorage
+            window.location.href = "/login"; // Redirect to login page
+        });
+    </script>
+
+</body>
+
+</html>

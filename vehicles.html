@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Vehicles</title>
+    <style>
+        
+        /* Navbar Styles */
+    .navbar {
+      background-color: #76a9fa; /* Light Blue */
+      padding: 1rem 2rem;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #1e3a8a;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #111;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #1e3a8a;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .btn-login {
+      border: 2px solid #fff;
+      color: #111;
+      padding: 6px 16px;
+      border-radius: 25px;
+      font-weight: 600;
+      transition: all 0.3s;
+      background: white;
+    }
+
+    .btn-login:hover {
+      background: #1e3a8a;
+      color: white;
+    }
+
+    .btn-signup {
+      color: white;
+      font-weight: 600;
+    }
+        
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom right, #f4f4f4, #d1d1d1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            padding: 40px;
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #2d3748;
+        }
+
+        .vehicle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .vehicle-card {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+        }
+
+        .vehicle-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .vehicle-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .vehicle-card-content {
+            padding: 20px;
+        }
+
+        .vehicle-card-content h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .vehicle-card-content p {
+            color: #4a5568;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+  <div class="navbar">
+    <h1>LANKA AUTO AUCTIONS</h1>
+    <div class="nav-links">
+      <a href="header.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="vehicles.html">Vehicles</a>
+      <a href="auction.html">Auctions</a>
+    </div>
+    <div class="nav-buttons">
+      <a href="login.html" class="btn-login">Login</a>
+      <a href="signup.html" class="btn-signup">Sign Up</a>
+    </div>
+  </div>
+
+    <div class="container">
+        <h2>Available Vehicles</h2>
+
+        <div class="vehicle-grid">
+            <!-- Vehicle 1 -->
+            <div class="vehicle-card">
+                <img src="images/prius.webp" alt="Toyota Prius">
+                <div class="vehicle-card-content">
+                    <h3>Toyota Prius</h3>
+                    <p>Type: Hybrid</p>
+                </div>
+            </div>
+
+            <!-- Vehicle 2 -->
+            <div class="vehicle-card">
+                <img src="images/tesla.jpg" alt="Tesla Model 3">
+                <div class="vehicle-card-content">
+                    <h3>Tesla Model 3</h3>
+                    <p>Type: Electric</p>
+                </div>
+            </div>
+
+            <!-- Vehicle 3 -->
+            <div class="vehicle-card">
+                <img src="images/ford.jpeg" alt="Ford Ranger">
+                <div class="vehicle-card-content">
+                    <h3>Ford Ranger</h3>
+                    <p>Type: Pickup Truck</p>
+                </div>
+            </div>
+
+            <!-- Vehicle 4 -->
+            <div class="vehicle-card">
+                <img src="images/Honda_civic.jpeg" alt="Honda Civic">
+                <div class="vehicle-card-content">
+                    <h3>Honda Civic</h3>
+                    <p>Type: Sedan</p>
+                </div>
+            </div>
+
+            <!-- Vehicle 5 -->
+            <div class="vehicle-card">
+                <img src="images/bmw.webp" alt="BMW X5">
+                <div class="vehicle-card-content">
+                    <h3>BMW X5</h3>
+                    <p>Type: SUV</p>
+                </div>
+            </div>
+
+            <!-- Vehicle 6 -->
+            <div class="vehicle-card">
+                <img src="images/alto.jpg" alt="Suzuki Alto">
+                <div class="vehicle-card-content">
+                    <h3>Suzuki Alto</h3>
+                    <p>Type: Hatchback</p>
+                </div>
+            </div>
+
+            <!-- Vehicle 7 -->
+            <div class="vehicle-card">
+                <img src="images/AAL.jpg" alt="Toyota Aqua">
+                <div class="vehicle-card-content">
+                    <h3>Toyota Aqua</h3>
+                    <p>Type: Hybrid</p>
+                </div>
+            </div>
+
+            <!-- Vehicle 8 -->
+            <div class="vehicle-card">
+                <img src="images/AAL1.jpg" alt="Suzuki Wagon R">
+                <div class="vehicle-card-content">
+                    <h3>Suzuki Wagon R</h3>
+                    <p>Type: Hatchback</p>
+                </div>
+            </div>
+
+            <!-- Vehicle 9 -->
+            <div class="vehicle-card">
+                <img src="images/AAL2.jpg" alt="Nissan Leaf">
+                <div class="vehicle-card-content">
+                    <h3>Nissan Leaf</h3>
+                    <p>Type: Electric</p>
+                </div>
+            </div>
+
+            <!-- Vehicle 10 -->
+            <div class="vehicle-card">
+                <img src="images/AAL3.jpg" alt="Honda Fit">
+                <div class="vehicle-card-content">
+                    <h3>Honda Fit</h3>
+                    <p>Type: Hatchback</p>
+                </div>
+            </div>
+
+            <!-- Vehicle 11 -->
+            <div class="vehicle-card">
+                <img src="images/stylish-black-woman-car-salon.jpg" alt="Stylish Black Woman Car">
+                <div class="vehicle-card-content">
+                    <h3>Stylish Black Woman Car</h3>
+                    <p>Type: Sedan</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>

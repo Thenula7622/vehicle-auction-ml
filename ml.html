@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Damage Prediction</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom right, #AEE4FF, #7EC8E3);
+      color: #222;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .container {
+      margin-top: 7rem;
+      background: #fff;
+      border-radius: 1rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+      padding: 2rem;
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+    }
+    h2 {
+      color: #1E40AF;
+      margin-bottom: 1.5rem;
+    }
+    .upload-section {
+      margin-bottom: 2rem;
+    }
+    input[type="file"] {
+      margin-bottom: 1rem;
+    }
+    #preview {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 1rem;
+      max-width: 100%;
+    }
+    #preview img {
+      max-width: 100%;
+      border-radius: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .highlight {
+      position: absolute;
+      border: 3px solid red;
+      border-radius: 8px;
+      pointer-events: none;
+    }
+    .info {
+      color: #2563EB;
+      margin-top: 1rem;
+      font-size: 1.1rem;
+    }
+    .btn {
+      background: #1E40AF;
+      color: white;
+      border: none;
+      border-radius: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: background 0.3s;
+    }
+    .btn:hover {
+      background: #2563EB;
+    }
+  </style>
+  <!-- Client-side CV runtime for on-device detection -->
+  <script async src="https://docs.opencv.org/4.x/opencv.js" onload="onOpenCvReady()" onerror="onOpenCvError()"></script>
+</head>
+<body>
+  <div class="container">
+    <h2>Damage Prediction</h2>
+    <div class="upload-section">
+      <input type="file" id="imageUpload" accept="image/*">
+      <button class="btn" onclick="predictDamage()">Predict Damage</button>
+    </div>
+    <div id="preview"></div>
+    <div class="info" id="damageInfo"></div>
+  </div>
+  <script>
+    let uploadedImg = null;
+    let uploadedFile = null;
+    let imgNaturalWidth = 0, imgNaturalHeight = 0;
+    let cvReady = false;
+
+    function onOpenCvReady() { cvReady = true; }
+    function onOpenCvError() { cvReady = false; }
+
+    document.getElementById('imageUpload').onchange = function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      uploadedFile = file;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        uploadedImg = new Image();
+        uploadedImg.src = ev.target.result;
+        uploadedImg.onload = function() {
+          imgNaturalWidth = uploadedImg.naturalWidth;
+          imgNaturalHeight = uploadedImg.naturalHeight;
+          showPreview(uploadedImg);
+          // Automatically run on-device detection after load
+          predictDamage();
+        }
+      }
+      reader.readAsDataURL(file);
+      document.getElementById('damageInfo').textContent = '';
+    };
+
+    function showPreview(img) {
+      const preview = document.getElementById('preview');
+      preview.innerHTML = '';
+      img.style.cursor = 'pointer';
+      preview.appendChild(img);
+      // Ensure overlay container matches rendered image
+      requestAnimationFrame(setPreviewSize);
+      window.addEventListener('resize', setPreviewSize);
+    }
+
+    function setPreviewSize() {
+      const preview = document.getElementById('preview');
+      if (!uploadedImg) return;
+      preview.style.width = uploadedImg.clientWidth + 'px';
+      preview.style.height = uploadedImg.clientHeight + 'px';
+    }
+
+    function drawDamageBoxes(boxes) {
+      const preview = document.getElementById('preview');
+      // Remove old boxes
+      Array.from(preview.getElementsByClassName('highlight')).forEach(el => el.remove());
+      // Get displayed image size
+      const img = uploadedImg;
+      const displayWidth = img.clientWidth;
+      const displayHeight = img.clientHeight;
+      // Scale boxes from natural to display size
+      const scaleX = displayWidth / imgNaturalWidth;
+      const scaleY = displayHeight / imgNaturalHeight;
+      boxes.forEach(box => {
+        const [x, y, w, h] = box;
+        const rect = document.createElement('div');
+        rect.className = 'highlight';
+        rect.style.left = (x * scaleX) + 'px';
+        rect.style.top = (y * scaleY) + 'px';
+        rect.style.width = (w * scaleX) + 'px';
+        rect.style.height = (h * scaleY) + 'px';
+        rect.style.zIndex = 2;
+        preview.appendChild(rect);
+      });
+    }
+
+    // Fully client-side detection (no backend)
+    async function detectDamageFrontend() {
+      if (!cvReady) throw new Error('Vision engine not ready yet, please wait a moment.');
+      if (!uploadedImg) throw new Error('No image loaded.');
+
+      // Draw to an offscreen canvas at natural resolution
+      const canvas = document.createElement('canvas');
+      canvas.width = imgNaturalWidth;
+      canvas.height = imgNaturalHeight;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(uploadedImg, 0, 0, canvas.width, canvas.height);
+
+      // Read into OpenCV
+      const src = cv.imread(canvas);
+      let gray = new cv.Mat();
+      let blur = new cv.Mat();
+      let edges = new cv.Mat();
+      let morphed = new cv.Mat();
+
+      // Preprocess
+      cv.cvtColor(src, gray, cv.COLOR_RGBA2GRAY);
+      cv.GaussianBlur(gray, blur, new cv.Size(5, 5), 0, 0, cv.BORDER_DEFAULT);
+
+      // Adaptive Canny
+      const { low, high } = autoCannyThresholds(blur);
+      cv.Canny(blur, edges, low, high);
+
+      // Morphology to join edges
+      const kernel = cv.getStructuringElement(cv.MORPH_RECT, new cv.Size(5, 5));
+      cv.dilate(edges, morphed, kernel);
+
+      // Contours
+      const contours = new cv.MatVector();
+      const hierarchy = new cv.Mat();
+      cv.findContours(morphed, contours, hierarchy, cv.RETR_EXTERNAL, cv.CHAIN_APPROX_SIMPLE);
+
+      const boxes = [];
+      const imgArea = imgNaturalWidth * imgNaturalHeight;
+
+      for (let i = 0; i < contours.size(); i++) {
+        const cnt = contours.get(i);
+        const rect = cv.boundingRect(cnt);
+        const area = rect.width * rect.height;
+
+        // Filters
+        if (area < imgArea * 0.001) { cnt.delete(); continue; }
+        if (area > imgArea * 0.85)  { cnt.delete(); continue; }
+        const ar = rect.width / Math.max(1, rect.height);
+        if (ar > 12 || ar < 0.08)   { cnt.delete(); continue; }
+
+        boxes.push([rect.x, rect.y, rect.width, rect.height]);
+        cnt.delete();
+      }
+
+      // Merge overlapping boxes
+      const merged = nmsBoxes(boxes, 0.25).sort((a, b) => (b[2]*b[3]) - (a[2]*a[3]));
+
+      // Cleanup
+      src.delete(); gray.delete(); blur.delete(); edges.delete(); morphed.delete();
+      contours.delete(); hierarchy.delete(); kernel.delete();
+
+      return merged;
+    }
+
+    function autoCannyThresholds(grayMat) {
+      // Histogram-based median (OpenCV.js requires MatVector for images)
+      const images = new cv.MatVector();
+      images.push_back(grayMat);
+
+      const hist = new cv.Mat();
+      const channels = [0];
+      const mask = new cv.Mat();
+      const histSize = [256];
+      const ranges = [0, 256];
+
+      cv.calcHist(images, channels, mask, hist, histSize, ranges);
+
+      const total = grayMat.rows * grayMat.cols;
+      let cum = 0, median = 128;
+      const bins = hist.data32F; // Float32 histogram data
+
+      for (let i = 0; i < 256; i++) {
+        cum += bins[i];
+        if (cum >= total / 2) { median = i; break; }
+      }
+
+      // Cleanup
+      images.delete();
+      hist.delete();
+      mask.delete();
+
+      const low = Math.max(0, 0.66 * median);
+      const high = Math.min(255, 1.33 * median);
+      return { low, high };
+    }
+
+    function nmsBoxes(boxes, iouThresh = 0.3) {
+      if (!boxes.length) return [];
+      const scores = boxes.map(b => b[2] * b[3]); // area as score
+      const order = [...boxes.keys()].sort((i, j) => scores[j] - scores[i]);
+      const kept = [];
+      while (order.length) {
+        const i = order.shift();
+        kept.push(boxes[i]);
+        const remain = [];
+        for (const j of order) {
+          if (iouWH(boxes[i], boxes[j]) < iouThresh) remain.push(j);
+        }
+        order.splice(0, order.length, ...remain);
+      }
+      return kept;
+    }
+
+    function iouWH(a, b) {
+      const [ax, ay, aw, ah] = a, [bx, by, bw, bh] = b;
+      const x1 = Math.max(ax, bx);
+      const y1 = Math.max(ay, by);
+      const x2 = Math.min(ax + aw, bx + bw);
+      const y2 = Math.min(ay + ah, by + bh);
+      const inter = Math.max(0, x2 - x1) * Math.max(0, y2 - y1);
+      const union = aw * ah + bw * bh - inter;
+      return union > 0 ? inter / union : 0;
+    }
+
+    function predictDamage() {
+      if (!uploadedFile) {
+        alert('Please upload an image first.');
+        return;
+      }
+      const info = document.getElementById('damageInfo');
+      info.textContent = 'Detecting damages on-device...';
+      detectDamageFrontend()
+        .then((boxes) => {
+          if (boxes && boxes.length) {
+            setPreviewSize();
+            drawDamageBoxes(boxes);
+            info.textContent = 'Detected damage area(s) highlighted in red.';
+          } else {
+            info.textContent = 'No obvious damage regions found.';
+          }
+        })
+        .catch(err => {
+          console.error(err);
+          info.textContent = err?.message || 'Error detecting damages.';
+        });
+    }
+  </script>
+</body>
+</html>

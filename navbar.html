@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lanka Auto Auctions</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.1.2/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 30;
+            background-color: rgba(59, 130, 246, 0.4);
+            padding: 1.5rem;
+        }
+
+        .navbar h1 {
+            font-size: 2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            background: linear-gradient(to right, #1e40af, #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientAnimation 2s infinite;
+        }
+
+        @keyframes gradientAnimation {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .navbar .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-left: auto;
+        }
+
+        .navbar .nav-links a {
+            text-decoration: none;
+            color: #3b82f6;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .navbar .nav-links a:hover {
+            color: #1e40af;
+        }
+
+        /* Mobile Menu */
+        .navbar .mobile-menu {
+            display: none;
+        }
+
+        .navbar .mobile-menu-btn {
+            font-size: 2rem;
+            color: #3b82f6;
+            cursor: pointer;
+        }
+
+        .navbar .mobile-menu-links {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(59, 130, 246, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .navbar .mobile-menu-links a {
+            color: white;
+            margin: 10px 0;
+            font-size: 1.25rem;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .navbar .mobile-menu-links a:hover {
+            color: #1e40af;
+        }
+
+        /* Buttons */
+        .navbar .buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .navbar .buttons a {
+            padding: 8px 16px;
+            background-color: #3b82f6;
+            color: white;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .navbar .buttons a:hover {
+            background-color: #1e40af;
+        }
+
+        /* Mobile Menu Visibility */
+        .mobile-menu-visible {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <!-- Logo -->
+        <h1>Lanka Auto Auctions</h1>
+
+        <!-- Desktop Navigation -->
+        <div class="nav-links hidden md:flex">
+            <a href="#">Home</a>
+            <a href="about.html">About</a>
+            <a href="vehicles.html">Vehicles</a>
+            <a href="auction.html">Auctions</a>
+        </div>
+
+        <!-- Buttons -->
+        <div class="buttons hidden md:flex">
+            <a href="login.html">Login</a>
+            <a href="signup.html">Sign Up</a>
+        </div>
+
+        <!-- Mobile Menu Icon -->
+        <div class="mobile-menu md:hidden">
+            <button class="mobile-menu-btn" id="menu-toggle">
+                ☰
+            </button>
+        </div>
+
+        <!-- Mobile Menu Links -->
+        <div class="mobile-menu-links hidden" id="mobile-menu">
+            <button class="absolute top-5 right-5 text-white text-2xl" id="close-menu">
+                ✕
+            </button>
+            <a href="#">Home</a>
+            <a href="about.html">About</a>
+            <a href="vehicles.html">Vehicles</a>
+            <a href="auction.html">Auctions</a>
+            <a href="login.html">Login</a>
+            <a href="signup.html">Sign Up</a>
+        </div>
+    </div>
+
+    <script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const closeMenu = document.getElementById('close-menu');
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        closeMenu.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+        });
+    </script>
+
+</body>
+
+</html>

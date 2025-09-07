@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-image: url('AAL2.jpg');
+      background-size: cover;
+      background-position: center;
+      color: white;
+    }
+
+    .container {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 0;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      width: 100%;
+      padding: 40px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      backdrop-filter: blur(10px);
+    }
+
+    .title {
+      text-align: center;
+      font-size: 3rem;
+      font-weight: bold;
+      margin-bottom: 30px;
+    }
+
+    .welcome-text {
+      text-align: center;
+      font-size: 1.5rem;
+      margin-bottom: 40px;
+    }
+
+    .username {
+      font-weight: bold;
+    }
+
+    .form-container {
+      background-color: rgba(255, 255, 255, 0.3);
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 40px;
+    }
+
+    .form-title {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .form-row {
+      margin-bottom: 15px;
+    }
+
+    .form-row label {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .form-row input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      background-color: rgba(255, 255, 255, 0.6);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #0056b3;
+    }
+
+    .vehicle-list {
+      background-color: rgba(255, 255, 255, 0.3);
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    .vehicle-list-title {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    #vehicle-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .vehicle-item {
+      background-color: rgba(255, 255, 255, 0.8);
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      color: #222;
+    }
+
+    .vehicle-item p {
+      margin-bottom: 5px;
+    }
+
+    .vehicle-item .btn {
+      background-color: #dc3545;
+      margin-top: 10px;
+      color: white;
+    }
+
+    .vehicle-item .btn:hover {
+      background-color: #c82333;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <!-- Overlay -->
+    <div class="overlay"></div>
+
+    <!-- Content -->
+    <div class="content">
+      <h1 class="title">Admin Dashboard</h1>
+
+      <div class="welcome-text">
+        Welcome, <span class="username">Admin</span>!
+      </div>
+
+      <!-- Add Vehicle Form -->
+      <div class="form-container">
+        <h2 class="form-title">Add a Vehicle</h2>
+        <form id="vehicle-form">
+          <div class="form-row">
+            <label for="vehicle-name">Vehicle Name</label>
+            <input type="text" id="vehicle-name" placeholder="Enter vehicle name" required>
+          </div>
+          <div class="form-row">
+            <label for="vehicle-type">Vehicle Type</label>
+            <input type="text" id="vehicle-type" placeholder="Enter vehicle type" required>
+          </div>
+          <div class="form-row">
+            <label for="model">Model</label>
+            <input type="text" id="model" placeholder="Enter vehicle model" required>
+          </div>
+          <div class="form-row">
+            <label for="fuel-type">Fuel Type</label>
+            <input type="text" id="fuel-type" placeholder="Enter fuel type" required>
+          </div>
+          <div class="form-row">
+            <label for="mileage">Mileage</label>
+            <input type="text" id="mileage" placeholder="Enter mileage" required>
+          </div>
+          <div class="form-row">
+            <label for="doors">Number of Doors</label>
+            <input type="number" id="doors" placeholder="Enter number of doors" required>
+          </div>
+          <div class="form-row">
+            <label for="engine-capacity">Engine Capacity</label>
+            <input type="text" id="engine-capacity" placeholder="Enter engine capacity" required>
+          </div>
+          <div class="form-row">
+            <label for="manufacturing-year">Manufacturing Year</label>
+            <input type="text" id="manufacturing-year" placeholder="Enter manufacturing year" required>
+          </div>
+          <button type="submit" class="btn">Add Vehicle</button>
+        </form>
+      </div>
+
+      <!-- Vehicle List -->
+      <div class="vehicle-list">
+        <h2 class="vehicle-list-title">Vehicle List</h2>
+        <ul id="vehicle-list">
+          <!-- Vehicle items will be dynamically added here -->
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Load vehicles on page load
+    document.addEventListener('DOMContentLoaded', fetchAndRenderVehicles);
+
+    // Centralized request helper with strict JSON parsing and HTTP error handling
+    async function apiRequest(url, options = {}, expectJson = true) {
+      const response = await fetch(url, options);
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status} ${response.statusText}`);
+      }
+      if (!expectJson) {
+        return response.text();
+      }
+      const raw = await response.text();
+      try {
+        return JSON.parse(raw);
+      } catch (e) {
+        // Helps diagnose when backend outputs notices/HTML instead of JSON
+        throw new Error(`Invalid JSON from ${url}: ${raw.slice(0, 200)}`);
+      }
+    }
+
+    // Group endpoints to avoid typos and ease maintenance
+    const ENDPOINTS = {
+      add: 'add_vehicle.php',
+      list: 'list_vehicles.php',
+      delete: 'delete_vehicle.php'
+    };
+
+    // Render helper
+    function renderVehicles(vehicles) {
+      const vehicleList = document.getElementById('vehicle-list');
+      vehicleList.innerHTML = '';
+
+      if (!Array.isArray(vehicles) || vehicles.length === 0) {
+        vehicleList.innerHTML = '<li style="color:#eee;">No vehicles found.</li>';
+        return;
+      }
+
+      vehicles.forEach(vehicle => {
+        const vehicleItem = document.createElement('li');
+        vehicleItem.classList.add('vehicle-item');
+        vehicleItem.innerHTML = `
+          <div>
+            <p><strong>${vehicle.name ?? ''}</strong></p>
+            <p>Type: ${vehicle.type ?? ''}</p>
+            <p>Model: ${vehicle.model ?? ''}</p>
+            <p>Fuel: ${vehicle.fuelType ?? ''}</p>
+            <p>Mileage: ${vehicle.mileage ?? ''}</p>
+            <p>Doors: ${vehicle.doors ?? ''}</p>
+            <p>Engine: ${vehicle.engineCapacity ?? ''}</p>
+            <p>Year: ${vehicle.manufacturingYear ?? ''}</p>
+          </div>
+          <button class="btn" data-id="${vehicle.id}">Delete</button>
+        `;
+        const btn = vehicleItem.querySelector('button');
+        btn.addEventListener('click', () => deleteVehicle(vehicle.id));
+        vehicleList.appendChild(vehicleItem);
+      });
+    }
+
+    // Add vehicle form handler
+    document.getElementById('vehicle-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const vehicle = {
+        name: document.getElementById('vehicle-name').value.trim(),
+        type: document.getElementById('vehicle-type').value.trim(),
+        model: document.getElementById('model').value.trim(),
+        fuelType: document.getElementById('fuel-type').value.trim(),
+        mileage: document.getElementById('mileage').value.trim(),
+        doors: document.getElementById('doors').value,
+        engineCapacity: document.getElementById('engine-capacity').value.trim(),
+        manufacturingYear: document.getElementById('manufacturing-year').value.trim()
+      };
+      try {
+        const data = await apiRequest(ENDPOINTS.add, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(vehicle)
+        });
+        if (data && data.success) {
+          document.getElementById('vehicle-form').reset();
+          await fetchAndRenderVehicles();
+        } else {
+          alert('Error: ' + (data?.error || 'Unknown error'));
+        }
+      } catch (err) {
+        alert('Network/Server error: ' + err.message);
+      }
+    });
+
+    // Load vehicles from backend
+    async function fetchAndRenderVehicles() {
+      try {
+        const vehicles = await apiRequest(ENDPOINTS.list);
+        if (!Array.isArray(vehicles)) {
+          throw new Error('Expected an array of vehicles from list_vehicles.php');
+        }
+        renderVehicles(vehicles);
+      } catch (err) {
+        const vehicleList = document.getElementById('vehicle-list');
+        vehicleList.innerHTML = `<li style="color:red;">Error loading vehicles: ${err.message}</li>`;
+      }
+    }
+
+    // Delete vehicle
+    async function deleteVehicle(id) {
+      try {
+        const data = await apiRequest(ENDPOINTS.delete, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: 'id=' + encodeURIComponent(id)
+        });
+        if (data && data.success) {
+          await fetchAndRenderVehicles();
+        } else {
+          alert('Error: ' + (data?.error || 'Delete failed'));
+        }
+      } catch (err) {
+        alert('Network/Server error: ' + err.message);
+      }
+    }
+  </script>
+
+</body>
+
+</html>

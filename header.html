@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lanka Auto Auctions</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.1.2/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    /* Navbar Styles */
+    .navbar {
+      background-color: #76a9fa; /* Light Blue */
+      padding: 1rem 2rem;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #1e3a8a;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #111;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #1e3a8a;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .btn-login {
+      border: 2px solid #fff;
+      color: #111;
+      padding: 6px 16px;
+      border-radius: 25px;
+      font-weight: 600;
+      transition: all 0.3s;
+      background: white;
+    }
+
+    .btn-login:hover {
+      background: #1e3a8a;
+      color: white;
+    }
+
+    .btn-signup {
+      color: white;
+      font-weight: 600;
+    }
+
+    /* Header Styles */
+    .header {
+      background-image: url('your-image.jpg'); /* 🔹 replace with your image */
+      background-size: cover;
+      background-position: center;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      text-align: center;
+      padding-top: 4rem; /* space below navbar */
+    }
+
+    .header-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .header-content {
+      z-index: 10;
+      color: white;
+      max-width: 800px;
+      padding: 0 1rem;
+    }
+
+    .header-content h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #3b82f6;
+      margin-bottom: 1rem;
+    }
+
+    .header-content p {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    .header-buttons a {
+      margin: 0 10px;
+      padding: 12px 20px;
+      border-radius: 30px;
+      font-weight: bold;
+      text-decoration: none;
+      background: #3b82f6;
+      color: white;
+      transition: 0.3s;
+    }
+
+    .header-buttons a:hover {
+      background: #1e3a8a;
+    }
+
+    * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #F7FAFC;
+            color: #333;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(to right, #3b82f6, #1e40af);
+            color: white;
+            padding: 4rem 0;
+            margin-top: 5rem;
+        }
+
+        footer h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        footer p {
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        footer .social-icons a {
+            color: white;
+            margin-right: 10px;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        footer .social-icons a:hover {
+            color: #3b82f6;
+        }
+
+        footer .footer-links {
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        footer .footer-links a {
+            color: white;
+            text-decoration: underline;
+            margin: 0 10px;
+        }
+
+        footer .footer-links a:hover {
+            color: #3b82f6;
+        }
+
+        footer .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            footer .container {
+                grid-template-columns: repeat(5, 1fr);
+            }
+        }
+
+        footer .footer-section {
+            margin-bottom: 2rem;
+        }
+
+        footer .footer-section h3 {
+            margin-bottom: 1rem;
+        }
+
+        footer .footer-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        footer .footer-section ul li {
+            margin: 10px 0;
+        }
+
+        footer .footer-section ul li a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer .footer-section ul li a:hover {
+            color: #3b82f6;
+        }
+
+        footer .footer-bottom {
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        footer .footer-image img {
+            width: 200px;
+            height: auto;
+            border-radius: 8px;
+        }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <h1>LANKA AUTO AUCTIONS</h1>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="about.html">About</a>
+      <a href="vehicles.html">Vehicles</a>
+      <a href="auction.html">Auctions</a>
+    </div>
+    <div class="nav-buttons">
+      <a href="login.html" class="btn-login">Login</a>
+      <a href="signup.html" class="btn-signup">Sign Up</a>
+    </div>
+  </div>
+
+<!-- Header Section -->
+<section class="header" id="home" style="background-image: url('images/AAL3.jpg'), linear-gradient(rgba(59,130,246,0.3), rgba(30,58,138,0.3)); background-blend-mode: overlay;">
+    <div class="header-overlay"></div>
+    <div class="header-content">
+        <h1>Welcome to Lanka Auto Auctions</h1>
+        <p>Your reliable digital platform for vehicle auctions. We offer a seamless experience for
+            buying and selling cars through secure, real-time bidding. With verified listings and
+            easy-to-use features, streamline your auto trading like never before.</p>
+        <div class="header-buttons">
+            <a href="#about">About Us</a>
+            <a href="#contact">Contact Us</a>
+        </div>
+        <br><br>
+        <div class="header-buttons">
+            <a href="ml.html">Car Damage Prediction</a>
+        </div>
+    </div>
+</section>
+
+  <!-- Footer -->
+    <footer>
+        <div class="container">
+            <!-- About Us Section -->
+            <div class="footer-section">
+                <h3>Lanka Auto Auctions</h3>
+                <p>
+                    Lanka Auto Auctions is Sri Lanka’s leading digital platform for buying and selling vehicles online.
+                    We ensure secure, transparent, and real-time auctions, connecting buyers and sellers effortlessly.
+                </p>
+                <p>
+                    With advanced technology and verified listings, we simplify auto trading for individuals, dealers,
+                    and businesses nationwide.
+                </p>
+            </div>
+
+            <!-- Quick Links Section -->
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#About">About Us</a></li>
+                    <li><a href="#Services">Our Services</a></li>
+                    <li><a href="#Projects">Projects</a></li>
+                    <li><a href="#Contact">Contact Us</a></li>
+                    <li><a href="#FAQs">FAQs</a></li>
+                </ul>
+            </div>
+
+            <!-- Our Services Section -->
+            <div class="footer-section">
+                <h3>Our Services</h3>
+                <ul>
+                    <li>Online Vehicle Auctions</li>
+                    <li>Vehicle Listing & Promotion</li>
+                    <li>Dealer Accounts</li>
+                    <li>Real-time Bidding System</li>
+                    <li>Secure Payments</li>
+                </ul>
+            </div>
+
+            <!-- Contact Us Section -->
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><strong>Address:</strong><br />
+                    No. 01, Lanka Auto Auction, Kandy Rd, Kurunegala, Sri Lanka
+                </p>
+                <p><strong>Phone:</strong> +94 76 820 2700</p>
+                <p><strong>Email:</strong> support@lankaautoauction.lk</p>
+                <p><strong>Support Hours:</strong> Mon - Sat, 9:00 AM - 4:00 PM</p>
+            </div>
+
+            <!-- Follow Us Section -->
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="https://facebook.com" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://twitter.com" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="https://linkedin.com" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://instagram.com" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Bottom Section -->
+        <div class="footer-bottom">
+            <p>&copy; 2025 Lanka Auto Auction. All Rights Reserved.</p>
+            <p>Developed by <span class="font-bold">Thenula Rathnayake</span></p>
+            <p>
+                <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+            </p>
+        </div>
+
+        <!-- Footer Image Section -->
+        <div class="footer-image">
+            <img src="path/to/your-image.png" alt="Lanka Auto Auctions logo displayed on a blue gradient background with bold text Lanka Auto Auctions, conveying a professional and trustworthy atmosphere" />
+        </div>
+    </footer>
+
+
+<!-- Chatbot Widget -->
+<div id="chatbot-widget">
+  <button id="chatbot-toggle">💬 Chat</button>
+  <div id="chatbot-window" style="display:none;">
+    <div id="chatbot-header">Lanka Auto Chatbot <span id="chatbot-close">×</span></div>
+    <div id="chatbot-messages"></div>
+    <form id="chatbot-form">
+      <input type="text" id="chatbot-input" placeholder="Type your message..." autocomplete="off" />
+      <button type="submit">Send</button>
+    </form>
+  </div>
+</div>
+
+<style>
+#chatbot-widget {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 9999;
+}
+#chatbot-toggle {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 16px 20px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+#chatbot-window {
+  width: 320px;
+  background: white;
+  color: #222;
+  border-radius: 16px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.2);
+  position: absolute;
+  bottom: 60px;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+}
+#chatbot-header {
+  background: #3b82f6;
+  color: white;
+  padding: 12px 16px;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#chatbot-close {
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+#chatbot-messages {
+  flex: 1;
+  padding: 12px;
+  max-height: 220px;
+  overflow-y: auto;
+  font-size: 1rem;
+}
+#chatbot-form {
+  display: flex;
+  border-top: 1px solid #eee;
+}
+#chatbot-input {
+  flex: 1;
+  border: none;
+  padding: 10px;
+  font-size: 1rem;
+  border-bottom-left-radius: 16px;
+}
+#chatbot-form button {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  border-bottom-right-radius: 16px;
+  padding: 0 16px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+</style>
+
+<script>
+const chatbotToggle = document.getElementById('chatbot-toggle');
+const chatbotWindow = document.getElementById('chatbot-window');
+const chatbotClose = document.getElementById('chatbot-close');
+const chatbotForm = document.getElementById('chatbot-form');
+const chatbotInput = document.getElementById('chatbot-input');
+const chatbotMessages = document.getElementById('chatbot-messages');
+
+chatbotToggle.onclick = () => chatbotWindow.style.display = 'block';
+chatbotClose.onclick = () => chatbotWindow.style.display = 'none';
+
+function addMessage(text, sender = 'user', isHtml = false) {
+  const msg = document.createElement('div');
+  if (isHtml) msg.innerHTML = text;
+  else msg.textContent = text;
+  msg.style.margin = '8px 0';
+  msg.style.textAlign = sender === 'bot' ? 'left' : 'right';
+  chatbotMessages.appendChild(msg);
+  chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+}
+
+chatbotForm.onsubmit = function(e) {
+  e.preventDefault();
+  const userMsg = chatbotInput.value.trim();
+  if (!userMsg) return;
+  addMessage(userMsg, 'user');
+  chatbotInput.value = '';
+  setTimeout(() => {
+    let reply = 'Sorry, I am a demo chatbot.';
+    let isHtml = false;
+    if (/hello|hi|hey/i.test(userMsg)) reply = 'Hello! How can I help you today?';
+    else if (/auction|bid/i.test(userMsg)) {
+      reply = 'You can view our <a href="auction.html" style="color:#3b82f6; text-decoration:underline;">Auctions</a> page for current vehicle auctions.';
+      isHtml = true;
+    }
+    else if (/vehicle|car/i.test(userMsg)) {
+      reply = 'Browse available vehicles on our <a href="vehicles.html" style="color:#3b82f6; text-decoration:underline;">Vehicles</a> page.';
+      isHtml = true;
+    }
+    else if (/login/i.test(userMsg)) {
+      reply = 'You can <a href="login.html" style="color:#3b82f6; text-decoration:underline;">Login here</a>.';
+      isHtml = true;
+    }
+    else if (/sign ?up|register/i.test(userMsg)) {
+      reply = 'Create an account on our <a href="signup.html" style="color:#3b82f6; text-decoration:underline;">Sign Up</a> page.';
+      isHtml = true;
+    }
+    else if (/contact|support|email|phone/i.test(userMsg)) {
+      reply = 'Contact us at <a href="mailto:support@lankaautoauction.lk" style="color:#3b82f6; text-decoration:underline;">support@lankaautoauction.lk</a> or call +94 76 820 2700.';
+      isHtml = true;
+    }
+    else if (/about/i.test(userMsg)) {
+      reply = 'Learn more <a href="about.html" style="color:#3b82f6; text-decoration:underline;">About Us</a>.';
+      isHtml = true;
+    }
+    addMessage(reply, 'bot', isHtml);
+  }, 600);
+}
+</script>
+</body>
+</html>
